@@ -379,6 +379,13 @@ function renderMain(){
   }).join("");
 }
 
+window.addEventListener("hashchange", () => {
+  const h = (location.hash || "").replace("#", "");
+  if (COMPANIES.some(c => c.id === h) && h !== active) {
+    active = h; renderSidebar(); renderMain();
+  }
+});
+
 renderSidebar();
 renderMain();
 </script>
